@@ -4,13 +4,11 @@ import { Home } from "./pages/Home";
 import { AddTask } from "./pages/AddTask";
 
 function App() {
-  // Estado inicial: Intenta leer de LocalStorage, si no, array vacío
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("my_tasks_v1");
     return savedTasks ? JSON.parse(savedTasks) : [];
   });
 
-  // useEffect: Cada vez que 'tasks' cambie, guardamos en LocalStorage
   useEffect(() => {
     localStorage.setItem("my_tasks_v1", JSON.stringify(tasks));
   }, [tasks]);
