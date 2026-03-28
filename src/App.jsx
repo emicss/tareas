@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Home } from "./pages/Home";
 import { AddTask } from "./pages/AddTask";
-
 function App() {
   const [tasks, setTasks] = useState(() => {
     const savedTasks = localStorage.getItem("my_tasks_v1");
@@ -17,8 +16,8 @@ function App() {
     <BrowserRouter>
       <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
         <Routes>
-          <Route path="/" element={<Home tasks={tasks} />} />
-          <Route path="/agregar" element={<AddTask setTasks={setTasks} />} />
+<Route path="/" element={<Home tasks={tasks} setTasks={setTasks} />} />       
+   <Route path="/agregar" element={<AddTask setTasks={setTasks} />} />
         </Routes>
       </div>
     </BrowserRouter>
