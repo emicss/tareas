@@ -18,6 +18,7 @@ export const AddTask = ({ setTasks }) => {
       return;
     }
 
+    const hasLetter = /[a-zA-Z]/.test(cleanTask);
     
     if (!hasLetter) {
       setError("La tarea debe contener al menos una letra (no solo números o símbolos).");
@@ -39,8 +40,11 @@ export const AddTask = ({ setTasks }) => {
   };
 
   return (
-    <div style={{ maxWidth: '400px', margin: '0 auto' }}>
-      <h1>Nueva Tarea</h1>
+    <div style={{ position: 'relative' }}>
+      {}
+      <img src="/logo-utez.png" alt="Logo UTEZ" className="uni-logo" />
+      
+      <h1>Nueva Tarea UTEZ</h1>
       
       <form onSubmit={handleSave}>
         <MyInput
@@ -53,12 +57,12 @@ export const AddTask = ({ setTasks }) => {
           error={error} 
         />
 
-        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-          <MyButton onClick={() => navigate("/")} color="#666">
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px' }}>
+          <MyButton onClick={() => navigate("/")} color="#858b6b">
             Cancelar
           </MyButton>
           
-          <MyButton type="submit" color="#28a745">
+          <MyButton type="submit" color="#6a6f56">
             Guardar Tarea
           </MyButton>
         </div>

@@ -13,7 +13,7 @@ export const Home = ({ tasks, setTasks }) => {
   };
 
   const deleteTask = (id) => {
-    if (window.confirm("¿Deseas eliminar esta tarea del Administrador UTEZ?")) {
+    if (window.confirm("¿Deseas eliminar esta tarea?")) {
       setTasks((prev) => prev.filter((task) => task.id !== id));
     }
   };
@@ -40,8 +40,8 @@ export const Home = ({ tasks, setTasks }) => {
       {}
       {tasks.length === 0 ? (
         <div className="empty-message">
-          <p>📋 No hay tareas registradas.</p>
-          <p>Comienza agregando una actividad académica.</p>
+          <p>No hay tareas registradas.</p>
+          <p>Comienza agregando una tarea.</p>
         </div>
       ) : (
         <ul>
@@ -65,7 +65,7 @@ export const Home = ({ tasks, setTasks }) => {
                   onClick={() => deleteTask(task.id)} 
                   color="#6a6f56"
                 >
-                  🗑️
+                  Eliminar
                 </MyButton>
               </div>
             </li>
