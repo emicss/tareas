@@ -5,66 +5,67 @@ export const Home = ({ tasks, setTasks }) => {
   const navigate = useNavigate();
 
   const toggleTask = (id) => {
-    setTasks(prev => prev.map(task => 
-      task.id === id ? { ...task, completed: !task.completed } : task
-    ));
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
   };
 
   const deleteTask = (id) => {
-    if (window.confirm("¿Seguro que quieres borrar esta tarea?")) {
-      setTasks(prev => prev.filter(task => task.id !== id));
+    if (window.confirm("¿Deseas eliminar esta tarea del Administrador UTEZ?")) {
+      setTasks((prev) => prev.filter((task) => task.id !== id));
     }
   };
 
   return (
-    <div style={{ maxWidth: '500px', margin: '0 auto' }}>
-      <h1>Lista de Tareas</h1>
-      <MyButton onClick={() => navigate("/agregar")} color="#28a745">
-        + Agregar Nueva
-      </MyButton>
+    <div style={{ position: 'relative' }}>
+      {}
+ <img 
+  src="/logo-utez.png" 
+  alt="Logo UTEZ" 
+  className="uni-logo" 
+/>
 
-      <hr style={{ margin: '20px 0' }} />
+      <h1>Administrador de Tareas UTEZ</h1>
+
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '20px' }}>
+        <MyButton onClick={() => navigate("/agregar")} color="#6a6f56">
+          + Agregar Nueva Tarea
+        </MyButton>
+      </div>
+
+      <hr style={{ border: '0', borderTop: '1px solid #e0e7e5', margin: '20px 0' }} />
 
       {}
       {tasks.length === 0 ? (
-        <div style={{ textAlign: 'center', color: '#666', marginTop: '40px' }}>
-          <p>🚀 ¡No hay tareas pendientes! Agrega una para comenzar.</p>
+        <div className="empty-message">
+          <p>📋 No hay tareas registradas.</p>
+          <p>Comienza agregando una actividad académica.</p>
         </div>
       ) : (
-        <ul style={{ listStyle: 'none', padding: 0 }}>
+        <ul>
           {tasks.map((task) => (
-            <li 
-              key={task.id} 
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '10px',
-                borderBottom: '1px solid #eee',
-                backgroundColor: task.completed ? '#f9f9f9' : 'white'
-              }}
-            >
-              <span style={{ 
-                textDecoration: task.completed ? 'line-through' : 'none',
-                color: task.completed ? '#aaa' : '#333',
-                flexGrow: 1
-              }}>
+            <li key={task.id}>
+              <span 
+                className={`task-text ${task.completed ? 'completed-text' : ''}`}
+              >
                 {task.text}
               </span>
 
-              <div>
+              <div style={{ display: 'flex', gap: '8px' }}>
                 <MyButton 
                   onClick={() => toggleTask(task.id)} 
-                  color={task.completed ? "#ffc107" : "#007bff"}
+                  color={task.completed ? "#a2a982" : "#858b6b"}
                 >
-                  {task.completed ? "Deshacer" : "Completar"}
+                  {task.completed ? "Reabrir" : "Hecho"}
                 </MyButton>
 
                 <MyButton 
                   onClick={() => deleteTask(task.id)} 
-                  color="#dc3545"
+                  color="#6a6f56"
                 >
-                  Borrar
+                  🗑️
                 </MyButton>
               </div>
             </li>

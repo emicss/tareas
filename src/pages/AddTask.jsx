@@ -49,7 +49,7 @@ export const AddTask = ({ setTasks }) => {
             setTaskName(e.target.value);
             if (error) setError(""); 
           }}
-          placeholder="Ej: Comprar leche..."
+          placeholder="Ej: Tarea de Calculo..."
           error={error} 
         />
 

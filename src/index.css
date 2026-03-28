@@ -1,0 +1,86 @@
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f4f5f0; 
+  color: #333;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 100px;
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(106, 111, 86, 0.15); 
+  border-top: 10px solid #6a6f56; 
+}
+
+.uni-logo {
+  position: absolute;
+  top: -75px;
+  right: 0;
+  width: 90px;
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.1));
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: #6a6f56; 
+  text-align: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px;
+  margin-bottom: 10px;
+  background-color: #fbfbf9;
+  border-radius: 8px;
+  border-left: 4px solid #a2a982; 
+  transition: transform 0.2s;
+}
+
+li:hover {
+  transform: translateX(5px);
+  background-color: #f4f5f0;
+}
+
+.task-text {
+  flex-grow: 1;
+  font-weight: 500;
+  color: #4a4d3c;
+}
+
+.completed-text {
+  text-decoration: line-through;
+  color: #858b6b; 
+  opacity: 0.6;
+}
+
+.error-msg {
+  color: #852a2a;
+  background: #fdf2f2;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  border: 1px solid #f5c6cb;
+}
